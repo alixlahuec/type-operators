@@ -1,0 +1,52 @@
+[project]
+name = "type-operators"
+version = "0.1.0"
+description = "Utilities for transforming Python types and models."
+readme = "README.md"
+authors = [
+    { name = "Alix Lahuec", email = "alix.lahuec@mail.mcgill.ca" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>2,<4",
+    "pydantic>1,<3",
+    "typer>=0.27.2,<1",
+]
+
+[dependency-groups]
+dev = [
+    "lefthook==2.2.2",
+    "mypy==2.3.1",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.16.5",
+    "syrupy==6.0.0",
+]
+
+[project.scripts]
+type_operators = "type_operators.cli:app"
+
+[tool.coverage.run]
+omit = [
+    "type_operators/cli/options.py",
+]
+
+[tool.mypy]
+check_untyped_defs = true
+
+[tool.ruff]
+src = ["."]
+
+[tool.ruff.lint]
+ignore = ["B006", "B008", "UP007"]
+
+[tool.uv]
+add-bounds = "exact"
+trusted-publishing = "always"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"

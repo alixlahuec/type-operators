@@ -1,0 +1,117 @@
+# serializer version: 1
+# name: test_generate_types[False]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type SampleType = int | str
+  
+  class RenamedModel(BaseModel):
+      prop: str = Field(
+          ..., description=""
+      )
+  
+  class SampleModelName(BaseModel):
+      required_field: str = Field(
+          ..., description="Sample description"
+      )
+      nullable_field: int | None = Field(
+          ..., description=""
+      )
+      optional_field: bool | None = Field(
+          None, description=""
+      )
+      optional: str | None = Field(
+          None, description=""
+      )
+      literal: Literal["fixed value"] = Field(
+          ..., description=""
+      )
+      literal_optional: Literal["default value"] = Field(
+          "default value", description=""
+      )
+      literal_int_enum: Literal[IntEnum.enum_key] = Field(
+          ..., description=""
+      )
+      literal_int_enum_optional: Literal[IntEnum.enum_key] = Field(
+          IntEnum.enum_key, description=""
+      )
+      literal_str_enum: Literal[StrEnum.enum_key] = Field(
+          ..., description=""
+      )
+      literal_str_enum_optional: Literal[StrEnum.enum_key] = Field(
+          StrEnum.enum_key, description=""
+      )
+      int_enum: IntEnum = Field(
+          ..., description=""
+      )
+      str_enum: StrEnum = Field(
+          ..., description=""
+      )
+      model: RemappedModel = Field(
+          ..., description=""
+      )
+  
+  
+  '''
+# ---
+# name: test_generate_types[True]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type SampleType = int | str
+  
+  class RenamedModel(BaseModel):
+      prop: str = Field(
+          ..., description=""
+      )
+  
+  class SampleModelName(BaseModel):
+      required_field: str = Field(
+          ..., description="Sample description"
+      )
+      nullable_field: int | None = Field(
+          ..., description=""
+      )
+      optional_field: bool | None = Field(
+          None, description=""
+      )
+      optional: str | None = Field(
+          None, description=""
+      )
+      literal: Literal["fixed value"] = Field(
+          ..., description=""
+      )
+      literal_optional: Literal["default value"] = Field(
+          "default value", description=""
+      )
+      literal_int_enum: Literal[42] = Field(
+          ..., description=""
+      )
+      literal_int_enum_optional: Literal[42] = Field(
+          42, description=""
+      )
+      literal_str_enum: Literal["some value"] = Field(
+          ..., description=""
+      )
+      literal_str_enum_optional: Literal["some value"] = Field(
+          "some value", description=""
+      )
+      int_enum: IntEnum = Field(
+          ..., description=""
+      )
+      str_enum: StrEnum = Field(
+          ..., description=""
+      )
+      model: RemappedModel = Field(
+          ..., description=""
+      )
+  
+  
+  '''
+# ---

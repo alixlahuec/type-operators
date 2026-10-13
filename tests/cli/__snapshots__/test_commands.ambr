@@ -1,0 +1,103 @@
+# serializer version: 1
+# name: test_run_deep_partial[CustomSuffix]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type SampleUnionTypeCustomSuffix = int | str
+  
+  class SampleModelTypeCustomSuffix(BaseModel):
+      prop: str | None = Field(
+          None, description=""
+      )
+  
+  
+  '''
+# ---
+# name: test_run_deep_partial[]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type SampleUnionType = int | str
+  
+  class SampleModelType(BaseModel):
+      prop: str | None = Field(
+          None, description=""
+      )
+  
+  
+  '''
+# ---
+# name: test_run_merge[ExplicitTypeName]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type ExplicitTypeName = int | str | SampleModel
+  
+  
+  '''
+# ---
+# name: test_run_merge[None]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  type UnionIntStrSampleModel = int | str | SampleModel
+  
+  
+  '''
+# ---
+# name: test_run_merge_with_multiple_pydantic_models[ExplicitTypeName]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class ExplicitTypeName(BaseModel):
+      prop1: int | None = Field(
+          None, description=""
+      )
+      prop2: dict[str, str] | None = Field(
+          None, description=""
+      )
+      type: str = Field(
+          ..., description=""
+      )
+  
+  
+  '''
+# ---
+# name: test_run_merge_with_multiple_pydantic_models[None]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class Model1Model2(BaseModel):
+      prop1: int | None = Field(
+          None, description=""
+      )
+      prop2: dict[str, str] | None = Field(
+          None, description=""
+      )
+      type: str = Field(
+          ..., description=""
+      )
+  
+  
+  '''
+# ---

@@ -1,0 +1,114 @@
+from pathlib import Path
+from types import UnionType
+
+import typer
+from pydantic import BaseModel
+
+from type_operators.cli.collect import collect_types_from_module
+from type_operators.cli.deep_partial import deep_partial
+from type_operators.cli.options import (
+    Include,
+    IncludeMode,
+    IncludeModeEnum,
+    InputPath,
+    OutputPath,
+)
+from type_operators.codegen import generate_types
+from type_operators.merge import merge_types
+
+app = typer.Typer()
+
+
+@app.command("deep_partial")
+def run_deep_partial(
+    *,
+    include: Include = [],
+    include_mode: IncludeMode = IncludeModeEnum.EXTEND,
+    input_path: InputPath,
+    merge_pydantic_models: bool = typer.Option(
+        True,
+        "--merge-pydantic-models",
+        help="If Pydantic models should be merged together when processing a union type.",
+    ),
+    output_path: OutputPath = Path(".", "deep_partial.generated.py"),
+    type_suffix: str = typer.Option(
+        "",
+        "--type-suffix",
+        help="A suffix to use for producing the names of the generated types.",
+    ),
+):
+    """Generate a permissive version of the provided type(s)."""
+    collection = collect_types_from_module(
+        input_path,
+        include=include,
+        include_mode=include_mode,
+    )
+
+    collection.echo_results()
+
+    # Transform, rename, and group the resulting types
+    remap: dict[str, str] = {
+        k: k + type_suffix for k, _v in collection.entities.items()
+    }
+    models: dict[str, type[BaseModel]] = {}
+    non_model_types: dict[str, type | UnionType] = {}
+
+    for k, v in collection.entities.items():
+        try:
+            tname = remap[k]
+            ttype = deep_partial(v, merge_pydantic_models=merge_pydantic_models)
+
+            if isinstance(ttype, type) and issubclass(ttype, BaseModel):
+                models[tname] = ttype
+            else:
+                non_model_types[tname] = ttype
+
+        except Exception:  # pragma: no cover
+            print(f"Failed to process entity {k}, {v}")
+            raise
+
+    # Render the output
+    generate_types(
+        output_path,
+        models=models,
+        non_model_types=non_model_types,
+        remap=remap,
+    )
+
+
+@app.command("merge")
+def run_merge(
+    *,
+    include: list[str] = typer.Option(),
+    input_path: InputPath,
+    output_path: OutputPath = Path(".") / "merge.generated.py",
+    type_name: str | None = typer.Option(None, "--type-name"),
+):
+    collection = collect_types_from_module(
+        input_path,
+        include=include,
+        include_mode=IncludeModeEnum.RESTRICT,
+    )
+
+    collection.echo_results()
+
+    tname, ttype = merge_types(set(collection.entities.values()), name=type_name)
+
+    print(f"tname: {tname}, type_name: {type_name}")
+
+    models: dict[str, type[BaseModel]] = {}
+    non_model_types: dict[str, type | UnionType] = {}
+
+    if isinstance(ttype, type) and issubclass(ttype, BaseModel):
+        models[tname] = ttype
+    else:
+        non_model_types[tname] = ttype
+
+    # Render the output
+    generate_types(
+        output_path,
+        models=models,
+        non_model_types=non_model_types,
+        remap={},
+        unpack_enum_values=False,
+    )
