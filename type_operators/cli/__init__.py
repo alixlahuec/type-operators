@@ -158,7 +158,7 @@ def run_omit(
 
         try:
             tname = remap[k]
-            ttype = omit(v, fields=_fields, name=tname)
+            ttype = omit(v, fields=_fields)
             models[tname] = ttype
 
         except Exception:  # pragma: no cover

@@ -11,9 +11,8 @@ def test_omit_no_fields():
         optional_prop: str | None
         list_prop: list[str] = Field(default_factory=list)
 
-    res = omit(SampleModel, fields=set(), name="NewModel")
+    res = omit(SampleModel, fields=set())
     assert issubclass(res, BaseModel)
-    assert res.__name__ == "NewModel"
 
     for k, v in SampleModel.model_fields.items():
         assert res.model_fields[k].asdict() == v.asdict()
@@ -26,9 +25,8 @@ def test_omit_absent_fields():
         optional_prop: str | None
         list_prop: list[str] = Field(default_factory=list)
 
-    res = omit(SampleModel, fields=set(), name="NewModel")
+    res = omit(SampleModel, fields=set())
     assert issubclass(res, BaseModel)
-    assert res.__name__ == "NewModel"
 
     for k, v in SampleModel.model_fields.items():
         assert res.model_fields[k].asdict() == v.asdict()
@@ -45,7 +43,7 @@ def test_omit_with_valid_fields(fields):
         optional_prop: str | None
         list_prop: list[str] = Field(default_factory=list)
 
-    res = omit(SampleModel, fields=fields, name="NewModel")
+    res = omit(SampleModel, fields=fields)
     assert issubclass(res, BaseModel)
 
     for k, v in SampleModel.model_fields.items():
