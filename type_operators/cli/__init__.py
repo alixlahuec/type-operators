@@ -84,8 +84,13 @@ def run_merge(
     include: list[str] = typer.Option(),
     input_path: InputPath,
     output_path: OutputPath = Path(".") / "merge.generated.py",
-    type_name: str | None = typer.Option(None, "--type-name"),
+    type_name: str | None = typer.Option(
+        None,
+        "--type-name",
+        help="The name to use for the generated type.",
+    ),
 ):
+    """Merge the provided types into a single type."""
     collection = collect_types_from_module(
         input_path,
         include=include,
@@ -95,8 +100,6 @@ def run_merge(
     collection.echo_results()
 
     tname, ttype = merge_types(set(collection.entities.values()), name=type_name)
-
-    print(f"tname: {tname}, type_name: {type_name}")
 
     models: dict[str, type[BaseModel]] = {}
     non_model_types: dict[str, type | UnionType] = {}

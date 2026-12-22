@@ -11,10 +11,30 @@ from type_operators.cli.options import IncludeModeEnum
     [
         ([], IncludeModeEnum.EXTEND, {"SampleAlias"}, ["SomeType", "somevar"]),
         ([], IncludeModeEnum.RESTRICT, {"SampleAlias"}, ["SomeType", "somevar"]),
-        (["SomeType"], IncludeModeEnum.EXTEND, {"SampleAlias", "SomeType"}, ["somevar"]),
-        (["SomeType"], IncludeModeEnum.RESTRICT, {"SomeType"}, ["SampleAlias", "somevar"]),
-        (["UnknownType"], IncludeModeEnum.EXTEND, {"SampleAlias"}, ["SomeType", "somevar"]),
-        (["UnknownType"], IncludeModeEnum.RESTRICT, set(), ["SampleAlias", "SomeType", "somevar"]),
+        (
+            ["SomeType"],
+            IncludeModeEnum.EXTEND,
+            {"SampleAlias", "SomeType"},
+            ["somevar"],
+        ),
+        (
+            ["SomeType"],
+            IncludeModeEnum.RESTRICT,
+            {"SomeType"},
+            ["SampleAlias", "somevar"],
+        ),
+        (
+            ["UnknownType"],
+            IncludeModeEnum.EXTEND,
+            {"SampleAlias"},
+            ["SomeType", "somevar"],
+        ),
+        (
+            ["UnknownType"],
+            IncludeModeEnum.RESTRICT,
+            set(),
+            ["SampleAlias", "SomeType", "somevar"],
+        ),
     ],
 )
 def test_collect_types_from_module(
@@ -27,11 +47,9 @@ def test_collect_types_from_module(
 ):
     module_path = Path(tmp_path / "input.py")
     with module_path.open("w") as file:
-        file.writelines([
-            "type SampleAlias = str\n",
-            "SomeType = int\n",
-            "somevar = 42"
-        ])
+        file.writelines(
+            ["type SampleAlias = str\n", "SomeType = int\n", "somevar = 42"]
+        )
 
     monkeypatch.syspath_prepend(str(module_path))
     collection = collect_types_from_module(

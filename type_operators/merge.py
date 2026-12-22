@@ -110,7 +110,11 @@ def merge_models[T: BaseModel](
                 type_annotations.add(type(None))
                 is_optional = True
 
-            final_type = merge_types(type_annotations)[1] if len(type_annotations) > 1 else type_annotations.pop()
+            final_type = (
+                merge_types(type_annotations)[1]
+                if len(type_annotations) > 1
+                else type_annotations.pop()
+            )
             final_fields[field_key] = (
                 final_type,
                 None if is_optional else ...,
