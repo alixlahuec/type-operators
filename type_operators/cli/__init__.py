@@ -145,6 +145,7 @@ def run_omit(
     _fields = set(fields)
     _type_suffix = type_suffix or "".join(pascalize(s) for s in ["Without", *fields])
 
+    # Filter & rename the collected types
     remap: dict[str, str] = {
         k: k + _type_suffix
         for k, v in collection.entities.items()
