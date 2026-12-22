@@ -15,6 +15,8 @@ from type_operators.cli.options import (
 )
 from type_operators.codegen import generate_types
 from type_operators.merge import merge_types
+from type_operators.omit import omit
+from type_operators.utils import pascalize
 
 app = typer.Typer()
 
@@ -82,8 +84,13 @@ def run_merge(
     include: list[str] = typer.Option(),
     input_path: InputPath,
     output_path: OutputPath = Path(".") / "merge.generated.py",
-    type_name: str | None = typer.Option(None, "--type-name"),
+    type_name: str | None = typer.Option(
+        None,
+        "--type-name",
+        help="The name to use for the generated type.",
+    ),
 ):
+    """Merge the provided types into a single type."""
     collection = collect_types_from_module(
         input_path,
         include=include,
@@ -93,8 +100,6 @@ def run_merge(
     collection.echo_results()
 
     tname, ttype = merge_types(set(collection.entities.values()), name=type_name)
-
-    print(f"tname: {tname}, type_name: {type_name}")
 
     models: dict[str, type[BaseModel]] = {}
     non_model_types: dict[str, type | UnionType] = {}
@@ -110,5 +115,62 @@ def run_merge(
         models=models,
         non_model_types=non_model_types,
         remap={},
+        unpack_enum_values=False,
+    )
+
+
+@app.command("omit")
+def run_omit(
+    *,
+    fields: list[str] = typer.Option(),
+    include: list[str] = typer.Option(),
+    include_mode: IncludeMode = IncludeModeEnum.RESTRICT,
+    input_path: InputPath,
+    output_path: OutputPath = Path(".") / "omit.generated.py",
+    type_suffix: str | None = typer.Option(
+        None,
+        "--type-suffix",
+        help="A suffix to use for producing the names of the generated types.",
+    ),
+):
+    """Remove the provided fields from Pydantic models."""
+    collection = collect_types_from_module(
+        input_path,
+        include=include,
+        include_mode=include_mode,
+    )
+
+    collection.echo_results()
+
+    _fields = set(fields)
+    _type_suffix = type_suffix or "".join(pascalize(s) for s in ["Without", *fields])
+
+    # Filter & rename the collected types
+    remap: dict[str, str] = {
+        k: k + _type_suffix
+        for k, v in collection.entities.items()
+        if isinstance(v, type) and issubclass(v, BaseModel)
+    }
+    models: dict[str, type[BaseModel]] = {}
+
+    for k, v in collection.entities.items():
+        if not (isinstance(v, type) and issubclass(v, BaseModel)):
+            continue
+
+        try:
+            tname = remap[k]
+            ttype = omit(v, fields=_fields)
+            models[tname] = ttype
+
+        except Exception:  # pragma: no cover
+            print(f"Failed to process entity {k}, {v}")
+            raise
+
+    # Render the output
+    generate_types(
+        output_path,
+        models=models,
+        non_model_types={},
+        remap=remap,
         unpack_enum_values=False,
     )

@@ -52,7 +52,9 @@ def collect_types_from_module(
     )
 
     output = CollectedModule()
-    use_explicit_includes_only = len(include) > 0 and include_mode == IncludeModeEnum.RESTRICT
+    use_explicit_includes_only = (
+        len(include) > 0 and include_mode == IncludeModeEnum.RESTRICT
+    )
 
     for s in symbols_to_process:
         is_explicitly_included = s in include
