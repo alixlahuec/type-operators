@@ -101,3 +101,35 @@
   
   '''
 # ---
+# name: test_run_omit[CustomSuffix]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelTypeCustomSuffix(BaseModel):
+      prop: str = Field(
+          ..., description="Sample field description"
+      )
+  
+  
+  '''
+# ---
+# name: test_run_omit[]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelTypeWithoutPropToRemove(BaseModel):
+      prop: str = Field(
+          ..., description="Sample field description"
+      )
+  
+  
+  '''
+# ---
