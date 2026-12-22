@@ -88,6 +88,26 @@ CombinedModel.model_validate({"type": "t2", "int_field": 111})
 CombinedModel.model_validate({"type": "t3"})
 ```
 
+#### `omit`
+
+Derives a new Pydantic model from an existing one, with specific fields removed.
+
+```python
+from pydantic import BaseModel
+from type_operators import omit
+
+
+class SampleModel(BaseModel):
+    str_prop: str
+    int_prop: int
+
+SampleModelWithoutIntProp = omit(SampleModel, fields={"int_prop"})
+# class SampleModelWithoutIntProp(BaseModel):
+#     str_prop: str
+#
+# Field annotations are carried forward.
+```
+
 ### CLI
 
 See [the CLI documentation](./type_operators/cli/README.md) for available commands and options, or use `uv run type_operators --help`.
