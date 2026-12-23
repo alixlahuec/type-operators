@@ -101,6 +101,7 @@ class SampleModel(BaseModel):
     str_prop: str
     int_prop: int
 
+
 SampleModelWithoutIntProp = omit(SampleModel, fields={"int_prop"})
 # class SampleModelWithoutIntProp(BaseModel):
 #     str_prop: str
@@ -120,6 +121,7 @@ from type_operators import pick
 class SampleModel(BaseModel):
     str_prop: str
     int_prop: int
+
 
 SampleModelWithIntProp = pick(SampleModel, fields={"int_prop"})
 # class SampleModelWithIntProp(BaseModel):

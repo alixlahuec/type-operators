@@ -17,7 +17,9 @@ def test_pick_with_absent_field():
         str_prop: str = Field(..., description="A string prop")
         int_prop: int
 
-    with raises(ValueError, match="At least one of the provided fields must exist on the model."):
+    with raises(
+        ValueError, match="At least one of the provided fields must exist on the model."
+    ):
         pick(SampleModel, fields={"absent_field"})
 
 
@@ -30,7 +32,10 @@ def test_pick_with_mixed_fields():
     assert issubclass(res, BaseModel)
     assert "int_prop" not in res.model_fields
     assert "str_prop" in res.model_fields
-    assert res.model_fields["str_prop"].asdict() == SampleModel.model_fields["str_prop"].asdict()
+    assert (
+        res.model_fields["str_prop"].asdict()
+        == SampleModel.model_fields["str_prop"].asdict()
+    )
 
 
 @mark.parametrize(

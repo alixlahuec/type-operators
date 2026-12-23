@@ -6,7 +6,9 @@ def pick(model: type[BaseModel], *, fields: set[str]) -> type[BaseModel]:
         raise ValueError("At least 1 field name must be passed to pick")
 
     if fields.isdisjoint(model.model_fields.keys()):
-        raise ValueError(f"Cannot pick fields: {",".join(fields)} from {model.__name__}. At least one of the provided fields must exist on the model.")
+        raise ValueError(
+            f"Cannot pick fields: {','.join(fields)} from {model.__name__}. At least one of the provided fields must exist on the model."
+        )
 
     retained_fields = {
         field_key: (field_info.annotation, field_info)
