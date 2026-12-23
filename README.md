@@ -108,6 +108,26 @@ SampleModelWithoutIntProp = omit(SampleModel, fields={"int_prop"})
 # Field annotations are carried forward.
 ```
 
+#### `pick`
+
+Derives a new Pydantic model from an existing one, with specific fields retained.
+
+```python
+from pydantic import BaseModel
+from type_operators import pick
+
+
+class SampleModel(BaseModel):
+    str_prop: str
+    int_prop: int
+
+SampleModelWithIntProp = pick(SampleModel, fields={"int_prop"})
+# class SampleModelWithIntProp(BaseModel):
+#     int_prop: int
+#
+# Field annotations are carried forward.
+```
+
 ### CLI
 
 See [the CLI documentation](./type_operators/cli/README.md) for available commands and options, or use `uv run type_operators --help`.

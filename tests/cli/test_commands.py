@@ -4,7 +4,7 @@ from unittest.mock import patch
 from pydantic import BaseModel, Field
 from pytest import mark
 
-from type_operators.cli import run_deep_partial, run_merge, run_omit
+from type_operators.cli import run_deep_partial, run_merge, run_omit, run_pick
 from type_operators.cli.collect import CollectedModule
 from type_operators.cli.options import IncludeModeEnum
 
@@ -137,6 +137,41 @@ def test_run_omit(tmp_path, snapshot, type_suffix):
     ) as mock_collect_types_from_module:
         run_omit(
             fields=["prop_to_remove"],
+            include=include,
+            input_path=input_path,
+            output_path=output_path,
+            type_suffix=type_suffix,
+        )
+
+        mock_collect_types_from_module.assert_called_once_with(
+            input_path, include=include, include_mode=IncludeModeEnum.RESTRICT
+        )
+
+    assert output_path.exists()
+    assert output_path.read_text() == snapshot
+
+
+@mark.parametrize("type_suffix", ["", "CustomSuffix"])
+def test_run_pick(tmp_path, snapshot, type_suffix):
+    include = ["SampleType"]
+    input_path = Path(tmp_path / "input.py")
+    output_path = Path(tmp_path / "output.py")
+
+    class SampleModel(BaseModel):
+        prop: str = Field(..., description="Sample field description")
+        prop_to_remove: int
+
+    entities = {
+        "SampleModelType": SampleModel,
+    }
+    mock_collected_module = CollectedModule(entities=entities)
+
+    with patch(
+        "type_operators.cli.collect_types_from_module",
+        return_value=mock_collected_module,
+    ) as mock_collect_types_from_module:
+        run_pick(
+            fields=["prop"],
             include=include,
             input_path=input_path,
             output_path=output_path,
