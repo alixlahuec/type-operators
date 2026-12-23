@@ -25,7 +25,7 @@ def test_omit_absent_fields():
         optional_prop: str | None
         list_prop: list[str] = Field(default_factory=list)
 
-    res = omit(SampleModel, fields=set())
+    res = omit(SampleModel, fields=set("absent_field"))
     assert issubclass(res, BaseModel)
 
     for k, v in SampleModel.model_fields.items():

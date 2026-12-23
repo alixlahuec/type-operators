@@ -133,3 +133,35 @@
   
   '''
 # ---
+# name: test_run_pick[CustomSuffix]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelTypeCustomSuffix(BaseModel):
+      prop: str = Field(
+          ..., description="Sample field description"
+      )
+  
+  
+  '''
+# ---
+# name: test_run_pick[]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelType(BaseModel):
+      prop: str = Field(
+          ..., description="Sample field description"
+      )
+  
+  
+  '''
+# ---

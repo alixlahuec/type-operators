@@ -101,9 +101,31 @@ class SampleModel(BaseModel):
     str_prop: str
     int_prop: int
 
+
 SampleModelWithoutIntProp = omit(SampleModel, fields={"int_prop"})
 # class SampleModelWithoutIntProp(BaseModel):
 #     str_prop: str
+#
+# Field annotations are carried forward.
+```
+
+#### `pick`
+
+Derives a new Pydantic model from an existing one, with specific fields retained.
+
+```python
+from pydantic import BaseModel
+from type_operators import pick
+
+
+class SampleModel(BaseModel):
+    str_prop: str
+    int_prop: int
+
+
+SampleModelWithIntProp = pick(SampleModel, fields={"int_prop"})
+# class SampleModelWithIntProp(BaseModel):
+#     int_prop: int
 #
 # Field annotations are carried forward.
 ```
