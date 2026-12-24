@@ -217,7 +217,13 @@ def test_run_require(tmp_path, snapshot, type_suffix):
         return_value=mock_collected_module,
     ) as mock_collect_types_from_module:
         run_require(
-            fields=["str_prop", "nullable_prop", "optional_prop", "optional_field", "list_prop"],
+            fields=[
+                "str_prop",
+                "nullable_prop",
+                "optional_prop",
+                "optional_field",
+                "list_prop",
+            ],
             include=include,
             input_path=input_path,
             output_path=output_path,

@@ -5,4 +5,12 @@ from type_operators.omit import omit
 from type_operators.pick import pick
 from type_operators.require import require
 
-__all__ = ["format_type", "loosen_type", "merge_models", "merge_types", "omit", "pick", "require"]
+__all__ = [
+    "format_type",
+    "loosen_type",
+    "merge_models",
+    "merge_types",
+    "omit",
+    "pick",
+    "require",
+]

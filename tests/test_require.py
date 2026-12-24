@@ -28,16 +28,29 @@ def test_require_with_valid_fields():
         optional_field: bool | None = Field(None, description="An optional field")
         list_prop: list[str] = Field(default_factory=list)
 
-    fields_to_require = {"str_prop", "nullable_prop", "nullable_optional_prop", "optional_prop", "optional_field", "list_prop"}
+    fields_to_require = {
+        "str_prop",
+        "nullable_prop",
+        "nullable_optional_prop",
+        "optional_prop",
+        "optional_field",
+        "list_prop",
+    }
 
     res = require(SampleModel, fields=fields_to_require)
     assert issubclass(res, BaseModel)
 
     for k, v in res.model_fields.items():
-        assert v.asdict()["annotation"] == SampleModel.model_fields[k].asdict()["annotation"]
+        assert (
+            v.asdict()["annotation"]
+            == SampleModel.model_fields[k].asdict()["annotation"]
+        )
         if k in fields_to_require:
             assert v.asdict()["attributes"].get("default_factory") is None
             assert v.default is PydanticUndefined
         else:
-            assert v.asdict()["attributes"] == SampleModel.model_fields[k].asdict()["attributes"]
+            assert (
+                v.asdict()["attributes"]
+                == SampleModel.model_fields[k].asdict()["attributes"]
+            )
             assert v.default == SampleModel.model_fields[k].default
