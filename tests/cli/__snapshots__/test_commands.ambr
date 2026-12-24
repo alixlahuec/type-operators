@@ -165,3 +165,71 @@
   
   '''
 # ---
+# name: test_run_require[CustomSuffix]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelTypeCustomSuffix(BaseModel):
+      list_prop: list[str] = Field(
+          ..., description=""
+      )
+      nullable_optional_prop: str | None = Field(
+          None, description=""
+      )
+      nullable_prop: int | None = Field(
+          ..., description=""
+      )
+      optional_field: bool | None = Field(
+          ..., description="An optional field"
+      )
+      optional_prop: str = Field(
+          ..., description=""
+      )
+      prop: str | None = Field(
+          None, description=""
+      )
+      str_prop: str = Field(
+          ..., description="A string prop"
+      )
+  
+  
+  '''
+# ---
+# name: test_run_require[]
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelType(BaseModel):
+      list_prop: list[str] = Field(
+          ..., description=""
+      )
+      nullable_optional_prop: str | None = Field(
+          None, description=""
+      )
+      nullable_prop: int | None = Field(
+          ..., description=""
+      )
+      optional_field: bool | None = Field(
+          ..., description="An optional field"
+      )
+      optional_prop: str = Field(
+          ..., description=""
+      )
+      prop: str | None = Field(
+          None, description=""
+      )
+      str_prop: str = Field(
+          ..., description="A string prop"
+      )
+  
+  
+  '''
+# ---

@@ -130,6 +130,27 @@ SampleModelWithIntProp = pick(SampleModel, fields={"int_prop"})
 # Field annotations are carried forward.
 ```
 
+#### `require`
+
+Derives a new Pydantic model from an existing one, with specific fields being stripped of any default values.
+
+```python
+from pydantic import BaseModel
+from type_operators import require
+
+
+class SampleModel(BaseModel):
+    str_prop: str
+    optional_str_prop: str = "some default value"
+
+
+SampleModelWithStrictFields = require(SampleModel, fields={"optional_str_prop"})
+# class SampleModelWithStrictFields(BaseModel):
+#     str_prop: str
+#     optional_str_prop: str
+# Field annotations are carried forward.
+```
+
 ### CLI
 
 See [the CLI documentation](./type_operators/cli/README.md) for available commands and options, or use `uv run type_operators --help`.
