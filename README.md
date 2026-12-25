@@ -148,6 +148,7 @@ SampleModelWithStrictFields = require(SampleModel, fields={"optional_str_prop"})
 # class SampleModelWithStrictFields(BaseModel):
 #     str_prop: str
 #     optional_str_prop: str
+#
 # Field annotations are carried forward.
 ```
 
