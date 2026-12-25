@@ -284,7 +284,10 @@ def test_run_require_rejects_conflicting_fields_options(tmp_path, snapshot):
     input_path = Path(tmp_path / "input.py")
     output_path = Path(tmp_path / "output.py")
 
-    with raises(ValueError, match="Cannot set --all-fields and --fields together - at most one must be set."):
+    with raises(
+        ValueError,
+        match="Cannot set --all-fields and --fields together - at most one must be set.",
+    ):
         run_require(
             all_fields=True,
             fields=["some_prop"],

@@ -238,7 +238,11 @@ def run_pick(
 @app.command("require")
 def run_require(
     *,
-    all_fields: bool = typer.Option(False, "--all-fields", help="If all fields should be made required, rather than specifying them by name with --fields."),
+    all_fields: bool = typer.Option(
+        False,
+        "--all-fields",
+        help="If all fields should be made required, rather than specifying them by name with --fields.",
+    ),
     fields: list[str] = typer.Option([]),
     include: list[str] = typer.Option(),
     include_mode: IncludeMode = IncludeModeEnum.RESTRICT,
@@ -252,7 +256,9 @@ def run_require(
 ):
     """Remove the provided fields from Pydantic models."""
     if all_fields and len(fields):
-        raise ValueError("Cannot set --all-fields and --fields together - at most one must be set.")
+        raise ValueError(
+            "Cannot set --all-fields and --fields together - at most one must be set."
+        )
 
     collection = collect_types_from_module(
         input_path,

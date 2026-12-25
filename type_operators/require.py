@@ -4,7 +4,9 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, Field, create_model
 
 
-def require(model: type[BaseModel], *, fields: set[str] | Literal["*"]) -> type[BaseModel]:
+def require(
+    model: type[BaseModel], *, fields: set[str] | Literal["*"]
+) -> type[BaseModel]:
     final_fields = dict[str, tuple[Any, Any]]()
 
     for field_key, field_info in model.model_fields.items():
