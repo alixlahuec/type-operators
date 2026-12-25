@@ -233,3 +233,37 @@
   
   '''
 # ---
+# name: test_run_require_all_fields
+  '''
+  # ruff: noqa: F401, RUF100
+  from typing import Literal
+  
+  from pydantic import BaseModel, Field
+  
+  
+  class SampleModelType(BaseModel):
+      list_prop: list[str] = Field(
+          ..., description=""
+      )
+      nullable_optional_prop: str | None = Field(
+          ..., description=""
+      )
+      nullable_prop: int | None = Field(
+          ..., description=""
+      )
+      optional_field: bool | None = Field(
+          ..., description="An optional field"
+      )
+      optional_prop: str = Field(
+          ..., description=""
+      )
+      prop: str | None = Field(
+          ..., description=""
+      )
+      str_prop: str = Field(
+          ..., description="A string prop"
+      )
+  
+  
+  '''
+# ---

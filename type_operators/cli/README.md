@@ -110,7 +110,8 @@ $ type_operators require [OPTIONS]
 
 **Options**:
 
-* `--fields <str>`: [required]
+* `--all-fields`: If all fields should be made required, rather than specifying them by name with --fields.
+* `--fields <str>`
 * `--include <str>`: [required]
 * `--include-mode <extend|restrict>`: If the --include parameter should restrict code generation to the provided type(s), or include the provided type(s) in addition to auto-detected exports.  [default: restrict]
 * `--input <file>`: The path to the Python module where the types are located.  [required]

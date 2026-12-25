@@ -1,14 +1,14 @@
 from copy import deepcopy
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, create_model
 
 
-def require(model: type[BaseModel], *, fields: set[str]) -> type[BaseModel]:
+def require(model: type[BaseModel], *, fields: set[str] | Literal["*"]) -> type[BaseModel]:
     final_fields = dict[str, tuple[Any, Any]]()
 
     for field_key, field_info in model.model_fields.items():
-        if field_key not in fields:
+        if isinstance(fields, set) and field_key not in fields:
             final_fields[field_key] = (field_info.annotation, field_info)
             continue
 

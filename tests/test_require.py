@@ -54,3 +54,24 @@ def test_require_with_valid_fields():
                 == SampleModel.model_fields[k].asdict()["attributes"]
             )
             assert v.default == SampleModel.model_fields[k].default
+
+
+def test_require_all():
+    class SampleModel(BaseModel):
+        str_prop: str = Field(..., description="A string prop")
+        optional_prop: str = Field("some default value")
+        nullable_prop: int | None
+        nullable_optional_prop: str | None = None
+        optional_field: bool | None = Field(None, description="An optional field")
+        list_prop: list[str] = Field(default_factory=list)
+
+    res = require(SampleModel, fields="*")
+    assert issubclass(res, BaseModel)
+
+    for k, v in res.model_fields.items():
+        assert (
+            v.asdict()["annotation"]
+            == SampleModel.model_fields[k].asdict()["annotation"]
+        )
+        assert v.asdict()["attributes"].get("default_factory") is None
+        assert v.default is PydanticUndefined
