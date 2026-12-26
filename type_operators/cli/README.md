@@ -18,6 +18,7 @@ $ type_operators [OPTIONS] COMMAND [ARGS]...
 * `merge`: Merge the provided types into a single type.
 * `omit`: Remove the provided fields from Pydantic...
 * `pick`: Select the provided fields from Pydantic...
+* `require`: Remove the provided fields from Pydantic...
 
 ## `type_operators deep_partial`
 
@@ -94,5 +95,26 @@ $ type_operators pick [OPTIONS]
 * `--include-mode <extend|restrict>`: If the --include parameter should restrict code generation to the provided type(s), or include the provided type(s) in addition to auto-detected exports.  [default: restrict]
 * `--input <file>`: The path to the Python module where the types are located.  [required]
 * `--output <file>`: The path where the types should be generated.  [default: pick.generated.py]
+* `--type-suffix <str>`: A suffix to use for producing the names of the generated types.
+* `--help`: Show this message and exit.
+
+## `type_operators require`
+
+Remove the provided fields from Pydantic models.
+
+**Usage**:
+
+```console
+$ type_operators require [OPTIONS]
+```
+
+**Options**:
+
+* `--all-fields`: If all fields should be made required, rather than specifying them by name with `--fields`.
+* `--fields <str>`
+* `--include <str>`: [required]
+* `--include-mode <extend|restrict>`: If the --include parameter should restrict code generation to the provided type(s), or include the provided type(s) in addition to auto-detected exports.  [default: restrict]
+* `--input <file>`: The path to the Python module where the types are located.  [required]
+* `--output <file>`: The path where the types should be generated.  [default: require.generated.py]
 * `--type-suffix <str>`: A suffix to use for producing the names of the generated types.
 * `--help`: Show this message and exit.

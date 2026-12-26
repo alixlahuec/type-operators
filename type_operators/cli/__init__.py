@@ -1,5 +1,6 @@
 from pathlib import Path
 from types import UnionType
+from typing import Literal
 
 import typer
 from pydantic import BaseModel
@@ -17,6 +18,7 @@ from type_operators.codegen import generate_types
 from type_operators.merge import merge_types
 from type_operators.omit import omit
 from type_operators.pick import pick
+from type_operators.require import require
 from type_operators.utils import pascalize
 
 app = typer.Typer()
@@ -217,6 +219,72 @@ def run_pick(
         try:
             tname = remap[k]
             ttype = pick(v, fields=_fields)
+            models[tname] = ttype
+
+        except Exception:  # pragma: no cover
+            print(f"Failed to process entity {k}, {v}")
+            raise
+
+    # Render the output
+    generate_types(
+        output_path,
+        models=models,
+        non_model_types={},
+        remap=remap,
+        unpack_enum_values=False,
+    )
+
+
+@app.command("require")
+def run_require(
+    *,
+    all_fields: bool = typer.Option(
+        False,
+        "--all-fields",
+        help="If all fields should be made required, rather than specifying them by name with `--fields`.",
+    ),
+    fields: list[str] = typer.Option([]),
+    include: list[str] = typer.Option(),
+    include_mode: IncludeMode = IncludeModeEnum.RESTRICT,
+    input_path: InputPath,
+    output_path: OutputPath = Path(".") / "require.generated.py",
+    type_suffix: str = typer.Option(
+        "",
+        "--type-suffix",
+        help="A suffix to use for producing the names of the generated types.",
+    ),
+):
+    """Remove the provided fields from Pydantic models."""
+    if all_fields and len(fields):
+        raise ValueError(
+            "Cannot set --all-fields and --fields together - at most one must be set."
+        )
+
+    collection = collect_types_from_module(
+        input_path,
+        include=include,
+        include_mode=include_mode,
+    )
+
+    collection.echo_results()
+
+    _fields: Literal["*"] | set[str] = "*" if all_fields else set(fields)
+
+    # Filter & rename the collected types
+    remap: dict[str, str] = {
+        k: k + type_suffix
+        for k, v in collection.entities.items()
+        if isinstance(v, type) and issubclass(v, BaseModel)
+    }
+    models: dict[str, type[BaseModel]] = {}
+
+    for k, v in collection.entities.items():
+        if not (isinstance(v, type) and issubclass(v, BaseModel)):
+            continue
+
+        try:
+            tname = remap[k]
+            ttype = require(v, fields=_fields)
             models[tname] = ttype
 
         except Exception:  # pragma: no cover
