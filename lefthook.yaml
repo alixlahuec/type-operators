@@ -2,5 +2,8 @@
 pre-commit:
   jobs:
     - run: make fixes && make checks
+      stage_fixed: true
     - run: make typecheck
+      stage_fixed: true
     - run: make test
+      stage_fixed: true
