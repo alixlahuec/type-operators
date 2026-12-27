@@ -109,6 +109,32 @@ SampleModelWithoutIntProp = omit(SampleModel, fields={"int_prop"})
 # Field annotations are carried forward.
 ```
 
+#### `non_nullable`
+
+Derives a new Pydantic model from an existing one, with specific fields being made non-nullable.
+
+```python
+from pydantic import BaseModel
+from type_operators import non_nullable
+
+
+class SampleModel(BaseModel):
+    str_prop: str | None
+    optional_str_prop: str = "some default value"
+    nullable_optional_str_prop: str | None = None
+
+
+SampleModelWithNonNullableFields = non_nullable(
+    SampleModel, fields={"str_prop", "nullable_optional_str_prop"}
+)
+# class SampleModelWithNonNullableFields(BaseModel):
+#     str_prop: str
+#     optional_str_prop: str = "some default value"
+#     nullable_optional_str_prop: str
+#
+# Field annotations are carried forward.
+```
+
 #### `pick`
 
 Derives a new Pydantic model from an existing one, with specific fields retained.
