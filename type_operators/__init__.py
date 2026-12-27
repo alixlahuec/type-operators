@@ -5,6 +5,7 @@ from type_operators.non_nullable import non_nullable
 from type_operators.omit import omit
 from type_operators.pick import pick
 from type_operators.require import require
+from type_operators.tighten import tighten_type
 
 __all__ = [
     "format_type",
@@ -15,4 +16,5 @@ __all__ = [
     "omit",
     "pick",
     "require",
+    "tighten_type",
 ]
