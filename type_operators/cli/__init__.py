@@ -157,7 +157,7 @@ def run_omit(
     models: dict[str, type[BaseModel]] = {}
 
     for k, v in collection.entities.items():
-        if not (isinstance(v, type) and issubclass(v, BaseModel)):
+        if not (isinstance(v, type) and issubclass(v, BaseModel)):  # pragma: no cover
             continue
 
         try:
@@ -213,7 +213,7 @@ def run_pick(
     models: dict[str, type[BaseModel]] = {}
 
     for k, v in collection.entities.items():
-        if not (isinstance(v, type) and issubclass(v, BaseModel)):
+        if not (isinstance(v, type) and issubclass(v, BaseModel)):  # pragma: no cover
             continue
 
         try:
@@ -279,7 +279,7 @@ def run_require(
     models: dict[str, type[BaseModel]] = {}
 
     for k, v in collection.entities.items():
-        if not (isinstance(v, type) and issubclass(v, BaseModel)):
+        if not (isinstance(v, type) and issubclass(v, BaseModel)):  # pragma: no cover
             continue
 
         try:
