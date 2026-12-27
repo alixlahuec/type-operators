@@ -1,7 +1,8 @@
-from copy import deepcopy
-from typing import Annotated, Any, Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, create_model
+
+from type_operators.tighten import tighten_pydantic_field
 
 
 def require(
@@ -14,21 +15,7 @@ def require(
             final_fields[field_key] = (field_info.annotation, field_info)
             continue
 
-        field_def = field_info.asdict()
-        type_annotation = field_def["annotation"]
-
-        # Transform Field attributes
-        stripped_field_attributes = deepcopy(field_def["attributes"])
-        stripped_field_attributes.pop("default_factory", None)
-
-        final_fields[field_key] = (
-            # https://pydantic.dev/docs/validation/dev/examples/dynamic_models/
-            Annotated[
-                type_annotation,
-                Field(**stripped_field_attributes),
-            ],
-            ...,
-        )
+        final_fields[field_key] = tighten_pydantic_field(field_info, make_required=True)
 
     return create_model(  # type: ignore[call-overload]
         model.__name__, **dict(sorted(final_fields.items()))
