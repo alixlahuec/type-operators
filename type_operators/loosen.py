@@ -63,7 +63,7 @@ def loosen_pydantic_model(
     """Expand the provided Pydantic model into a looser version of itself.
 
     If flatten_to_dict is True, this simply returns the `dict[str, Any]` type.
-    Otherwise, this loosens every field of the model.
+    Otherwise, this loosens the specified fields on the model (see `loosen_pydantic_field`).
     """
     if flatten_to_dict:
         return dict[str, Any]
