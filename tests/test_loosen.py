@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from pydantic import BaseModel, Field, RootModel
 from pydantic.fields import FieldInfo
+from pydantic_core import PydanticUndefined
 from pytest import mark
 
 from type_operators.loosen import (
@@ -129,6 +130,38 @@ def test_loosen_pydantic_model():
     assert model_fields["optional_prop"].annotation == Union[str, None]
     assert model_fields["optional_prop"].default is None
     assert model_fields["optional_prop"].is_required() is False
+
+    assert model_fields["list_prop"].annotation == Union[list[str], None]
+    assert model_fields["list_prop"].default is None
+    assert model_fields["list_prop"].default_factory is None
+    assert model_fields["list_prop"].is_required() is False
+
+
+def test_loosen_pydantic_model_with_specific_fields():
+    class SampleModel(BaseModel):
+        str_prop: str = Field(..., description="A string prop")
+        int_prop: int
+        optional_prop: str | None
+        list_prop: list[str] = Field(default_factory=list)
+
+    fields_to_loosen = {"int_prop", "list_prop"}
+
+    res = loosen_pydantic_model(SampleModel, fields=fields_to_loosen)
+    assert issubclass(res, BaseModel)
+
+    model_fields = res.model_fields
+    assert model_fields["str_prop"].annotation == str
+    assert model_fields["str_prop"].default is PydanticUndefined
+    assert model_fields["str_prop"].description == "A string prop"
+    assert model_fields["str_prop"].is_required() is True
+
+    assert model_fields["int_prop"].annotation == Union[int, None]
+    assert model_fields["int_prop"].default is None
+    assert model_fields["int_prop"].is_required() is False
+
+    assert model_fields["optional_prop"].annotation == Union[str, None]
+    assert model_fields["optional_prop"].default is PydanticUndefined
+    assert model_fields["optional_prop"].is_required() is True
 
     assert model_fields["list_prop"].annotation == Union[list[str], None]
     assert model_fields["list_prop"].default is None

@@ -54,7 +54,12 @@ def loosen_pydantic_field(
     )
 
 
-def loosen_pydantic_model(t: type[BaseModel], *, flatten_to_dict: bool = False) -> type:
+def loosen_pydantic_model(
+    t: type[BaseModel],
+    *,
+    fields: set[str] | Literal["*"] = "*",
+    flatten_to_dict: bool = False,
+) -> type:
     """Expand the provided Pydantic model into a looser version of itself.
 
     If flatten_to_dict is True, this simply returns the `dict[str, Any]` type.
@@ -63,12 +68,16 @@ def loosen_pydantic_model(t: type[BaseModel], *, flatten_to_dict: bool = False) 
     if flatten_to_dict:
         return dict[str, Any]
 
-    field_definitions = {
-        field_key: loosen_pydantic_field(field_info)
-        for field_key, field_info in t.model_fields.items()
-    }
+    final_fields = dict[str, tuple[Any, Any]]()
 
-    return create_model(t.__name__, **field_definitions)  # type: ignore[call-overload]
+    for field_key, field_info in t.model_fields.items():
+        if isinstance(fields, set) and field_key not in fields:
+            final_fields[field_key] = (field_info.annotation, field_info)
+            continue
+
+        final_fields[field_key] = loosen_pydantic_field(field_info)
+
+    return create_model(t.__name__, **final_fields)  # type: ignore[call-overload]
 
 
 class LoosenTypeKwargs(TypedDict):
